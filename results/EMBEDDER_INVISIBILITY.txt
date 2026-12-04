@@ -1,0 +1,18 @@
+# Encoder-control study for Diagnosis (ii): is the invisibility signal an e5 artifact?
+# script: scripts/embedder_invisibility.py musique | paper cites rounded -0.26 (BGE) vs -0.27 (e5)
+# Encoder-robustness of the query-invisible signal -- musique, pure dense, n=1000
+# corpus=11656 passages; controlled swap of the encoder only.
+
+## e5-large-instruct
+  recall@5=53.5  recall@50=75.2  (@50-@5=+21.7)
+  (ii) median rank  low-overlap=5 / mid=2 / high-overlap=1
+  (ii) corr(overlap, rank) = -0.273   (n=1920 gold-in-pool pairs)
+
+## BGE-large-en
+  recall@5=57.4  recall@50=80.8  (@50-@5=+23.4)
+  (ii) median rank  low-overlap=5 / mid=3 / high-overlap=1
+  (ii) corr(overlap, rank) = -0.255   (n=2083 gold-in-pool pairs)
+
+## Verdict
+  corr(overlap, rank):  e5-large-instruct -0.273 | BGE-large-en -0.255
+  -> the negative overlap-rank correlation PERSISTS across encoder families: query-invisible gold is a property of the multi-hop query-gold structure, not an e5 artifact.

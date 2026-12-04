@@ -1,0 +1,40 @@
+{
+  "retriever": "proprag",
+  "dataset": "popqa",
+  "cache_dir": "./cache/proprag",
+  "results_dir": "./results",
+  "embedder": {
+    "model_name": "intfloat/multilingual-e5-large-instruct",
+    "device": "cuda",
+    "batch_size": 64
+  },
+  "llm": {
+    "base_url": "http://localhost:8001/v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "extract_workers": 16
+  },
+  "proprag": {
+    "beam_width": 4,
+    "max_path_len": 3,
+    "damping_stage1": 0.75,
+    "damping_stage2": 0.45,
+    "subgraph_k": 50,
+    "rerank_m": 40,
+    "n_prop": 20,
+    "n_entity": 40,
+    "b_beam": 5,
+    "p_beam": 5,
+    "tau_syn": 0.97,
+    "_tau_syn_note": "0.97 calibrated for e5-large-instruct (median pair cosine ~0.82); paper/NV-Embed use 0.8. Case/space variants already merged by entity normalization.",
+    "keep_initial_props": 3,
+    "init_prop_pool": 200,
+    "lambda_passage": 0.05
+  },
+  "eval": {
+    "recall_k": 5,
+    "reader_top_k": 5,
+    "do_qa": true
+  }
+}

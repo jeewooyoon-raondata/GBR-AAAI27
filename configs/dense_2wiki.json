@@ -1,0 +1,23 @@
+{
+  "retriever": "dense",
+  "dataset": "2wikimultihopqa",
+  "cache_dir": "./cache/proprag",
+  "results_dir": "./results",
+  "embedder": {
+    "model_name": "intfloat/multilingual-e5-large-instruct",
+    "device": "cuda",
+    "batch_size": 64
+  },
+  "llm": {
+    "base_url": "http://localhost:8001/v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "extract_workers": 16
+  },
+  "eval": {
+    "recall_k": 5,
+    "reader_top_k": 5,
+    "do_qa": true
+  }
+}

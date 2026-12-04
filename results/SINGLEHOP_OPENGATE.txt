@@ -1,0 +1,16 @@
+# Single-hop open-gate counterfactual (Method, "Selection")
+# Question: is the theta=0 single-hop switch load-bearing? If theta=5 were left on
+# (no hop-count oracle), does resolve hurt single-hop?
+# Replay: suite_qa.gbr logic with DEGCAP=5 over frozen chains (results/gb_{nq,popqa}_1000.jsonl),
+# frozen pools (top50_{nq,popqa}.jsonl), corpus NER (corpus_ner_{nq_rear,popqa}.pkl).
+# LLM-free, CPU-only, deterministic. Sanity: DEGCAP=0 replay reproduces Table 4 GB-core exactly.
+
+nq     n=1000  GB-core R@5=65.0   open-gate(theta=5) R@5=65.4   delta=+0.39   top5 changed on 11.5% of queries
+popqa  n=1000  GB-core R@5=62.0   open-gate(theta=5) R@5=62.3   delta=+0.25   top5 changed on 13.7% of queries
+
+# -> Leaving the gate open on single-hop is harmless (slightly positive on recall@5).
+#    Paper (Method, Selection paragraph) cites +0.4 (NQ) / +0.3 (PopQA): "the switch is
+#    not load-bearing ... no hop-count oracle is required."
+
+# In this release: frozen inputs live under results/pools/ (slim pools + chain dumps);
+# recompute with: python scripts/verify_grounding_stats.py  (section 2)

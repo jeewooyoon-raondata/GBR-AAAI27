@@ -1,0 +1,11 @@
+=== token measurement proprag/musique (n=150) — per-query average, method-exact prompts ===
+method      rerank_in  rerank_out  reader_in  LLM calls
+base                0           0       1419          0
+bge                 0           0       1419     0 (CE)
+rankgpt          3067         214       1419          1
+setr_zs          3043          79       1419          1
+gbr              3219          62       1419          1
+
+Note: reader_in is fixed at top-5 with the QAReader one-shot demo, identical across methods (~1419).
+base/bge make 0 LLM rerank calls.
+RankGPT assumes a single window (50); classic sliding window would make ⌈50/win⌉x calls.

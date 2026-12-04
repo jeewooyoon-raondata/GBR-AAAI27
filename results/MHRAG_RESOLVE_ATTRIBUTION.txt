@@ -1,0 +1,17 @@
+# MultiHop-RAG margin attribution: chaining vs entity grounding (Analysis, "Coverage and recovery")
+# Question: is the GBR-SetR margin on MultiHop-RAG (+3.0~+3.8) due to chaining or Stage-2 grounding?
+# Replay: suite_qa.gbr with and without the grounding insert (theta=5, a=1), LLM-free from
+# frozen chains (results/gb_{,dense_}multihoprag_1000.jsonl), frozen pools, corpus_ner_multihoprag.pkl.
+# Sanity: full replay reproduces suite gbr pids on 100% of queries (both retrievers).
+
+dense    n=2255  chain-only R@5=37.2   full(GBR) R@5=37.4   resolve delta=+0.13   fires=5.2%
+proprag  n=2255  chain-only R@5=38.6   full(GBR) R@5=38.7   resolve delta=+0.14   fires=5.4%
+
+# -> Stage 2 is nearly inert on the multi-evidence news benchmark (fires ~5%, <=+0.14 recall@5):
+#    the SetR margin there (+3.1/+3.8 on these retrievers) is attributable to bridge-aware chaining.
+#    Consistent with the single-bridge design of entity grounding; confirms the Analysis claim
+#    "margin reflects the chaining prompt rather than entity grounding" with a measurement.
+# Paper: Analysis "Coverage and recovery" parenthetical "(replaying GBR without it moves recall@5 by <=+0.14)".
+
+# In this release: frozen inputs live under results/pools/ (slim pools + chain dumps);
+# recompute with: python scripts/verify_grounding_stats.py  (section 3)

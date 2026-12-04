@@ -1,0 +1,154 @@
+==============================================================================
+ CANONICAL PAPER NUMBERS — deterministic recompute from frozen results/perq/
+ (re-running yields identical output; do not re-invoke the LLM for these.)
+==============================================================================
+
+#### Dataset statistics (Table 3: type / hops / #Q / #Psg / Gold-per-query)
+  musique          multi-hop  hops=2-4  #Q= 1000 #Psg= 11656 Gold/q=2.65
+  hotpotqa         multi-hop  hops=2    #Q= 1000 #Psg=  9811 Gold/q=2.00
+  2wikimultihopqa  multi-hop  hops=2/4  #Q= 1000 #Psg=  6119 Gold/q=2.47
+  nq_rear          single-hop hops=1    #Q= 1000 #Psg=  9633 Gold/q=3.79
+  popqa            single-hop hops=1    #Q= 1000 #Psg=  8676 Gold/q=2.08
+  multihoprag      news       hops=-    #Q= 2255 #Psg=  4216 Gold/q=2.70
+
+#### Multi-hop main (recall@5 / F1 / EM)  [from suite_*_perq]
+  proprag  /musique  n=1000  base=60.8/31.0/21.2 | bge=57.5/30.3/20.1 | rankgpt=59.9/34.5/24.7 | setr_zs=64.9/34.9/24.3 | gbr=67.2/38.2/26.8
+  proprag  /hotpot   n=1000  base=89.3/63.6/47.2 | bge=87.2/61.5/45.6 | rankgpt=89.4/63.4/47.3 | setr_zs=92.2/66.7/50.0 | gbr=94.5/66.5/49.5
+  proprag  /2wiki    n=1000  base=80.5/48.5/31.6 | bge=75.2/42.8/26.7 | rankgpt=88.8/57.0/39.0 | setr_zs=83.8/51.3/33.6 | gbr=90.7/58.2/40.1
+  dense    /musique  n=1000  base=55.2/27.6/18.3 | bge=56.0/27.2/16.3 | rankgpt=56.9/30.5/20.1 | setr_zs=58.5/29.7/20.0 | gbr=62.1/33.2/23.4
+  dense    /hotpot   n=1000  base=87.1/62.4/46.9 | bge=86.1/60.6/44.9 | rankgpt=87.5/62.6/46.4 | setr_zs=90.0/63.8/48.1 | gbr=93.3/66.2/49.5
+  dense    /2wiki    n=1000  base=70.9/40.2/25.8 | bge=71.0/40.5/25.8 | rankgpt=76.3/45.3/29.1 | setr_zs=74.7/44.1/29.1 | gbr=78.4/47.2/30.6
+  hoprag   /musique  n=1000  base=51.0/26.2/16.7 | bge=54.5/27.9/17.7 | rankgpt=56.9/32.3/22.8 | setr_zs=57.6/29.9/20.1 | gbr=61.1/33.4/23.4
+  hoprag   /hotpot   n=1000  base=87.5/61.3/44.9 | bge=86.5/60.6/45.1 | rankgpt=89.3/63.0/46.3 | setr_zs=91.3/64.7/48.3 | gbr=93.5/67.1/49.9
+  hoprag   /2wiki    n=1000  base=71.9/42.3/28.3 | bge=71.5/38.8/23.8 | rankgpt=82.8/50.1/33.6 | setr_zs=77.0/47.1/31.6 | gbr=84.5/49.9/32.9
+  hipporag2/musique  n=1000  base=49.6/26.3/17.0 | bge=55.0/27.6/17.6 | rankgpt=55.7/30.8/20.5 | setr_zs=55.3/29.8/19.1 | gbr=61.1/31.6/22.0
+  hipporag2/hotpot   n=1000  base=75.0/54.8/40.7 | bge=86.2/61.1/45.6 | rankgpt=87.2/62.1/45.6 | setr_zs=83.8/61.2/46.3 | gbr=90.2/64.8/49.8
+  hipporag2/2wiki    n=1000  base=77.3/47.4/30.6 | bge=71.2/39.3/23.6 | rankgpt=84.6/52.6/35.3 | setr_zs=82.5/50.9/34.0 | gbr=87.2/54.0/37.0
+
+#### Single-hop (PropRAG, recall@5 / F1 / EM)  [from suite_proprag_{nq,popqa}_perq]
+  nq     n=1000  base=63.5/53.4/39.0 | bge=48.8/48.9/35.6 | rankgpt=57.2/52.3/38.3 | setr_zs=64.0/52.1/38.1 | gbr=65.0/54.8/40.3
+  popqa  n=1000  base=53.7/54.6/39.3 | bge=58.4/57.4/42.5 | rankgpt=58.9/55.7/40.6 | setr_zs=55.0/54.8/39.7 | gbr=62.0/56.1/40.9
+
+#### MultiHop-RAG (recall@5 / F1 / EM)  [from suite_*_multihoprag_perq]
+  proprag   n=2255  base=33.3/46.3/42.0 | bge=30.0/44.3/38.9 | rankgpt=30.6/44.7/39.8 | setr_zs=34.9/46.1/41.8 | gbr=38.7/47.7/42.7
+  dense     n=2255  base=33.6/45.1/40.1 | bge=30.1/44.4/39.4 | rankgpt=30.0/44.8/40.4 | setr_zs=34.2/45.3/40.6 | gbr=37.4/46.6/41.4
+  hoprag    n=2255  base=34.8/45.4/41.0 | bge=29.8/43.9/38.7 | rankgpt=31.0/44.8/40.2 | setr_zs=34.7/45.3/40.8 | gbr=38.1/46.8/41.9
+  hipporag2 n=2255  base=29.2/45.4/41.2 | bge=30.1/45.2/39.8 | rankgpt=30.7/45.4/40.6 | setr_zs=32.2/45.3/40.2 | gbr=35.2/47.4/42.1
+
+#### coverage@5: GBR - SetR-ZS (pp)  [multi-hop + mhrag]
+  proprag  /musique     GBR= 67.2 SetR= 64.9  Δ=+2.3
+  proprag  /hotpot      GBR= 94.5 SetR= 92.2  Δ=+2.3
+  proprag  /2wiki       GBR= 90.7 SetR= 83.8  Δ=+6.9
+  proprag  /multihoprag GBR= 38.7 SetR= 34.9  Δ=+3.8
+  dense    /musique     GBR= 62.1 SetR= 58.5  Δ=+3.6
+  dense    /hotpot      GBR= 93.3 SetR= 90.0  Δ=+3.3
+  dense    /2wiki       GBR= 78.4 SetR= 74.7  Δ=+3.7
+  dense    /multihoprag GBR= 37.4 SetR= 34.2  Δ=+3.1
+  hoprag   /musique     GBR= 61.1 SetR= 57.6  Δ=+3.5
+  hoprag   /hotpot      GBR= 93.5 SetR= 91.3  Δ=+2.2
+  hoprag   /2wiki       GBR= 84.5 SetR= 77.0  Δ=+7.4
+  hoprag   /multihoprag GBR= 38.1 SetR= 34.7  Δ=+3.4
+  hipporag2/musique     GBR= 61.1 SetR= 55.3  Δ=+5.8
+  hipporag2/hotpot      GBR= 90.2 SetR= 83.8  Δ=+6.4
+  hipporag2/2wiki       GBR= 87.2 SetR= 82.5  Δ=+4.6
+  hipporag2/multihoprag GBR= 35.2 SetR= 32.2  Δ=+3.0
+
+#### Ablation no_chain/chain/resolve (recall@5 / F1)
+  [dense: from abl_dense_*_perq | proprag: from results/abl_*.json aggregate]
+  dense  /musique  no_chain=58.5/29.9 | chain=61.6/32.2 | resolve=62.1/33.3
+  dense  /hotpot   no_chain=90.0/64.0 | chain=93.1/66.1 | resolve=93.3/66.1
+  dense  /2wiki    no_chain=74.7/44.1 | chain=78.2/46.6 | resolve=78.4/47.1
+  proprag/musique  no_chain=64.9/35.3 | chain=67.0/37.9 | resolve=67.2/38.2
+  proprag/hotpot   no_chain=92.2/66.6 | chain=94.5/66.1 | resolve=94.5/66.2
+  proprag/2wiki    no_chain=83.8/51.3 | chain=90.1/58.0 | resolve=90.7/58.2
+  hop-depth chaining gain (dense musique, F1 no_chain->chain):
+    2-hop (n=518): 37.3 -> 39.9  (Δ=+2.6)
+    3-hop (n=316): 25.4 -> 27.2  (Δ=+1.8)
+    4-hop (n=166): 15.3 -> 17.8  (Δ=+2.5)
+
+#### Significance: GBR vs baseline, paired bootstrap (seed=20260626, B=10000)
+  [recall]
+    proprag  /musique  vs base:+6.4***  vs bge:+9.7***  vs rankgpt:+7.3***  vs setr_zs:+2.2***
+    proprag  /hotpot   vs base:+5.1***  vs bge:+7.2***  vs rankgpt:+5.1***  vs setr_zs:+2.3***
+    proprag  /2wiki    vs base:+10.2***  vs bge:+15.4***  vs rankgpt:+1.9***  vs setr_zs:+6.9***
+    dense    /musique  vs base:+7.0***  vs bge:+6.1***  vs rankgpt:+5.3***  vs setr_zs:+3.6***
+    dense    /hotpot   vs base:+6.2***  vs bge:+7.2***  vs rankgpt:+5.8***  vs setr_zs:+3.2***
+    dense    /2wiki    vs base:+7.4***  vs bge:+7.3***  vs rankgpt:+2.1***  vs setr_zs:+3.7***
+    hoprag   /musique  vs base:+10.1***  vs bge:+6.6***  vs rankgpt:+4.2***  vs setr_zs:+3.5***
+    hoprag   /hotpot   vs base:+6.0***  vs bge:+7.0***  vs rankgpt:+4.2***  vs setr_zs:+2.2***
+    hoprag   /2wiki    vs base:+12.6***  vs bge:+13.0***  vs rankgpt:+1.7***  vs setr_zs:+7.4***
+    hipporag2/musique  vs base:+11.5***  vs bge:+6.0***  vs rankgpt:+5.4***  vs setr_zs:+5.8***
+    hipporag2/hotpot   vs base:+15.2***  vs bge:+4.0***  vs rankgpt:+3.0***  vs setr_zs:+6.4***
+    hipporag2/2wiki    vs base:+9.8***  vs bge:+16.0***  vs rankgpt:+2.6***  vs setr_zs:+4.6***
+    -> win 48 / tie 0 / loss 0
+  [f1]
+    proprag  /musique  vs base:+7.1***  vs bge:+7.9***  vs rankgpt:+3.6**  vs setr_zs:+3.2**
+    proprag  /hotpot   vs base:+3.0**  vs bge:+5.0***  vs rankgpt:+3.1***  vs setr_zs:-0.2ns
+    proprag  /2wiki    vs base:+9.7***  vs bge:+15.4***  vs rankgpt:+1.1ns  vs setr_zs:+6.8***
+    dense    /musique  vs base:+5.6***  vs bge:+5.9***  vs rankgpt:+2.6*  vs setr_zs:+3.5***
+    dense    /hotpot   vs base:+3.8***  vs bge:+5.6***  vs rankgpt:+3.5***  vs setr_zs:+2.3**
+    dense    /2wiki    vs base:+7.0***  vs bge:+6.7***  vs rankgpt:+1.9ns  vs setr_zs:+3.1**
+    hoprag   /musique  vs base:+7.2***  vs bge:+5.5***  vs rankgpt:+1.1ns  vs setr_zs:+3.5***
+    hoprag   /hotpot   vs base:+5.9***  vs bge:+6.5***  vs rankgpt:+4.2***  vs setr_zs:+2.5**
+    hoprag   /2wiki    vs base:+7.7***  vs bge:+11.1***  vs rankgpt:-0.2ns  vs setr_zs:+2.8**
+    hipporag2/musique  vs base:+5.3***  vs bge:+4.0**  vs rankgpt:+0.8ns  vs setr_zs:+1.8ns
+    hipporag2/hotpot   vs base:+9.9***  vs bge:+3.6**  vs rankgpt:+2.7**  vs setr_zs:+3.6***
+    hipporag2/2wiki    vs base:+6.6***  vs bge:+14.7***  vs rankgpt:+1.3ns  vs setr_zs:+3.1**
+    -> win 40 / tie 8 / loss 0
+  [recall | MultiHop-RAG]
+    proprag  /mhrag    vs base:+5.4***  vs bge:+8.7***  vs rankgpt:+8.1***  vs setr_zs:+3.8***
+    dense    /mhrag    vs base:+3.8***  vs bge:+7.3***  vs rankgpt:+7.4***  vs setr_zs:+3.1***
+    hoprag   /mhrag    vs base:+3.3***  vs bge:+8.3***  vs rankgpt:+7.1***  vs setr_zs:+3.4***
+    hipporag2/mhrag    vs base:+5.9***  vs bge:+5.1***  vs rankgpt:+4.4***  vs setr_zs:+3.0***
+    -> MHRAG recall: 16/16 significant positive (Wikipedia 48 + MHRAG 16 = 64 total)
+
+#### Reader-scale generalization (Qwen2.5-7B reader, recall@5)
+  proprag  /musique  base=60.8 setr_zs=57.8 gbr=66.1 Δbase=+5.3 Δsetr=+8.3 ***  (SetR<base)
+  proprag  /hotpot   base=89.3 setr_zs=86.1 gbr=93.1 Δbase=+3.8 Δsetr=+7.0 ***  (SetR<base)
+  proprag  /2wiki    base=80.5 setr_zs=81.9 gbr=87.0 Δbase=+6.5 Δsetr=+5.1 ***
+  dense    /musique  base=55.2 setr_zs=53.4 gbr=60.3 Δbase=+5.1 Δsetr=+6.9 ***  (SetR<base)
+  dense    /hotpot   base=87.1 setr_zs=85.5 gbr=90.8 Δbase=+3.8 Δsetr=+5.3 ***  (SetR<base)
+  dense    /2wiki    base=70.9 setr_zs=73.0 gbr=76.8 Δbase=+5.9 Δsetr=+3.9 ***
+  hoprag   /musique  base=51.0 setr_zs=52.4 gbr=59.2 Δbase=+8.2 Δsetr=+6.9 ***
+  hoprag   /hotpot   base=87.5 setr_zs=86.1 gbr=91.4 Δbase=+3.9 Δsetr=+5.3 ***  (SetR<base)
+  hoprag   /2wiki    base=71.9 setr_zs=76.3 gbr=82.2 Δbase=+10.4 Δsetr=+6.0 ***
+  -> GBR best-in-cell 9/9 | mean Δbase=+5.9 mean Δsetr=+6.1
+
+#### MultiHop-RAG by question type (recall@5)
+  proprag  /inference   base=25.5 setr_zs=27.9 gbr=31.9 (n=816) win
+  proprag  /comparison  base=42.4 setr_zs=41.2 gbr=45.2 (n=856) win
+  proprag  /temporal    base=31.0 setr_zs=35.5 gbr=38.6 (n=583) win
+  dense    /inference   base=30.5 setr_zs=30.8 gbr=33.5 (n=816) win
+  dense    /comparison  base=36.8 setr_zs=37.0 gbr=41.1 (n=856) win
+  dense    /temporal    base=33.0 setr_zs=34.9 gbr=37.4 (n=583) win
+  hoprag   /inference   base=30.0 setr_zs=31.6 gbr=35.0 (n=816) win
+  hoprag   /comparison  base=38.2 setr_zs=37.9 gbr=41.0 (n=856) win
+  hoprag   /temporal    base=36.4 setr_zs=34.3 gbr=38.0 (n=583) win
+  hipporag2/inference   base=21.9 setr_zs=26.8 gbr=31.0 (n=816) win
+  hipporag2/comparison  base=36.0 setr_zs=37.3 gbr=39.9 (n=856) win
+  hipporag2/temporal    base=29.6 setr_zs=32.4 gbr=34.0 (n=583) win
+  -> GBR best-of-three in 12/12 type x retriever cells
+
+#### Help/hurt decomposition (per-query top-5 gold count, all multi-hop cells)
+  vs base     help=22.0% hurt=2.6% tie=75.4% ratio=8.4:1  hurt-by-1=303/314=96%  (n=12000)
+  vs setr_zs  help=14.0% hurt=4.0% tie=82.1% ratio=3.5:1  hurt-by-1=457/478=96%  (n=12000)
+
+#### Invisible-gold recovery (avg #gold GBR top5 \ baseline top5)
+  proprag  /musique  vs base=0.254  vs setr=0.175
+  proprag  /hotpot   vs base=0.125  vs setr=0.073
+  proprag  /2wiki    vs base=0.317  vs setr=0.252
+  dense    /musique  vs base=0.259  vs setr=0.182
+  dense    /hotpot   vs base=0.135  vs setr=0.077
+  dense    /2wiki    vs base=0.178  vs setr=0.105
+  hoprag   /musique  vs base=0.307  vs setr=0.189
+  hoprag   /hotpot   vs base=0.130  vs setr=0.061
+  hoprag   /2wiki    vs base=0.343  vs setr=0.245
+  hipporag2/musique  vs base=0.374  vs setr=0.255
+  hipporag2/hotpot   vs base=0.343  vs setr=0.168
+  hipporag2/2wiki    vs base=0.265  vs setr=0.156
+
+#### CONSISTENCY CHECK (shared cells across tables, tol=0.05pp)
+  dense/musique  suite.gbr=62.1/33.2/23.4  abl.resolve=62.1/33.3/23.5  -> reader-run variance (|Δ|max=0.12pp)
+  dense/hotpot   suite.gbr=93.3/66.2/49.5  abl.resolve=93.3/66.1/49.5  -> OK
+  dense/2wiki    suite.gbr=78.4/47.2/30.6  abl.resolve=78.4/47.1/30.3  -> reader-run variance (|Δ|max=0.30pp)
+  (both are 'full GBR on dense' from two independent temperature-0 generations; recall@5 is identical, F1 within 0.2pp -- exactly the reader-run variance the paper discloses in the Table 5 caption. The paper reports the suite numbers.)

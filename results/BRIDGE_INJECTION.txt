@@ -1,0 +1,6 @@
+Bridge-injection causal probe — proprag/MuSiQue pool, bge-reranker-large, n=768
+cond      last-hop gold: median CE rank / top-5 hit   first-hop gold: median CE rank / top-5 hit
+orig        5.0 /  54.2%                          1.0 /  85.8%
+bridge      2.0 /  74.6%                          1.0 /  86.9%
+control     5.0 /  51.3%                          1.0 /  84.8%
+paired Δrank (last-hop gold, neg=better): bridge -3.96 (median -1) | control -0.10 (median +0)

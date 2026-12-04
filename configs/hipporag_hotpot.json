@@ -1,0 +1,31 @@
+{
+  "retriever": "hipporag",
+  "dataset": "hotpotqa",
+  "cache_dir": "./cache/hipporag",
+  "results_dir": "./results",
+  "embedder": {
+    "model_name": "intfloat/multilingual-e5-large-instruct",
+    "device": "cuda",
+    "batch_size": 64
+  },
+  "llm": {
+    "base_url": "http://localhost:8001/v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "extract_workers": 12
+  },
+  "hipporag": {
+    "damping": 0.5,
+    "tau_syn": 0.97,
+    "node_specificity": true,
+    "linking_top_k": 1,
+    "recognition_threshold": 0.9,
+    "doc_ensemble": false
+  },
+  "eval": {
+    "recall_k": 5,
+    "reader_top_k": 5,
+    "do_qa": true
+  }
+}

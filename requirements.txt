@@ -1,0 +1,23 @@
+# GBR — pinned to the versions used for all reported results.
+# Stage 1 (deterministic table/figure reproduction) needs only the top block.
+# Stage 0 (full retrieval + LLM pipeline) additionally needs torch/transformers/vllm.
+
+# --- Stage 1: deterministic reproduction (no GPU) ---
+numpy==1.26.4
+matplotlib==3.10.9
+# spaCy is CPU-only here; needed by the grounding-statistics scripts
+# (verify_grounding_stats.py, stage2_funnel.py, gate_sensitivity.py):
+spacy==3.8.14
+click>=8.1,<9   # spaCy's CLI needs click; recent typer releases no longer pull it in
+#   python -m spacy download en_core_web_sm
+
+# --- Stage 0: retrieval index + grounding + LLM serving (GPU) ---
+scipy==1.15.3
+sentence-transformers==3.3.1
+openai==2.43.0
+tqdm==4.68.3
+torch==2.5.1
+transformers==4.46.3
+vllm==0.6.6.post1
+python-igraph==1.0.0
+

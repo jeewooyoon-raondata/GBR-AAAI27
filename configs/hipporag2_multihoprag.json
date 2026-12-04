@@ -1,0 +1,30 @@
+{
+  "retriever": "hipporag2",
+  "dataset": "multihoprag",
+  "cache_dir": "./cache/hipporag2",
+  "results_dir": "./results",
+  "embedder": {
+    "model_name": "intfloat/multilingual-e5-large-instruct",
+    "device": "cuda",
+    "batch_size": 64
+  },
+  "llm": {
+    "base_url": "http://localhost:8001/v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "extract_workers": 12
+  },
+  "hipporag2": {
+    "damping": 0.5,
+    "tau_syn": 0.97,
+    "link_top_k": 5,
+    "passage_node_weight": 0.05
+  },
+  "eval": {
+    "recall_k": 5,
+    "reader_top_k": 5,
+    "do_qa": true
+  },
+  "cache_name": "multihoprag"
+}

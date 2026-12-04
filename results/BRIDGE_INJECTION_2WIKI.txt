@@ -1,0 +1,6 @@
+Bridge-injection causal probe (replication) — proprag/2Wiki pool, bge-reranker-large, n=247
+cond      last-hop gold: median CE rank / top-5 hit   first-hop gold: median CE rank / top-5 hit
+orig        7.0 /  43.7%                            1.0 /  98.8%
+bridge      2.0 /  98.8%                            1.0 / 100.0%
+control     7.0 /  41.3%                            1.0 /  98.8%
+paired Δrank (last-hop gold, neg=better): bridge -9.42 | control -0.14
