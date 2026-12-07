@@ -4,7 +4,8 @@ Code and frozen artifacts for *"Reranking Misses the Bridge: Diagnosing Multi-Ho
 Failures with Grounded-Bridge Reranking."*
 
 **Jeewoo Yoon, Seong Choi, Jinyoung Han** — AAAI-27 (Main Technical Track).
-An extended version with Appendices A–J is available on arXiv (link TBA) and as
+An extended version with Appendices A–J is available on arXiv
+([arXiv:2612.06892](https://arxiv.org/abs/2612.06892)) and as
 `paper/gbr_extended.pdf` in this repository. Paths are repo-relative; configure
 your own LLM endpoint and cache directory (see *Setup*).
 
@@ -16,6 +17,21 @@ your own LLM endpoint and cache directory (see *Setup*).
   booktitle = {Proceedings of the 41st AAAI Conference on Artificial
                Intelligence (AAAI-27)},
   year      = {2027}
+}
+```
+
+Extended version (arXiv preprint):
+
+```bibtex
+@misc{yoon2026gbr_extended,
+  title         = {Reranking Misses the Bridge: Diagnosing Multi-Hop RAG
+                   Failures with Grounded-Bridge Reranking},
+  author        = {Yoon, Jeewoo and Choi, Seong and Han, Jinyoung},
+  year          = {2026},
+  eprint        = {2612.06892},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.06892}
 }
 ```
 
