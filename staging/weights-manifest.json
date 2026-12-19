@@ -1,0 +1,282 @@
+{
+  "files": [
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": ".gitattributes",
+      "bytes": 1518,
+      "sha256": "0491c053d8488a4c654c6f175429d4328b5e106da68d1cb3e49cee6a2a49eef1",
+      "lfs": false,
+      "git_blob_sha1": "39e7ae7fd0fdd2d8e5bc370225bb1f3eb8648ac8"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "lfs": false,
+      "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "README.md",
+      "bytes": 6372,
+      "sha256": "ed9215d0b5acdb2c3ae7dbcb0094e952376a75ca93fef9d43e9ebb3106f17e8f",
+      "lfs": false,
+      "git_blob_sha1": "6f5d2bb9002ad9a43a54d70e0686684e7f8ea0b2"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "config.json",
+      "bytes": 841,
+      "sha256": "0c174aa8d52f5dec4c2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+      "lfs": false,
+      "git_blob_sha1": "f0e2054178f0af09dfb63b7744cc70a2bcfabd1c"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "generation_config.json",
+      "bytes": 243,
+      "sha256": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59",
+      "lfs": false,
+      "git_blob_sha1": "cdb9fc9fa399db7f238933ee017a53ac093a893a"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "lfs": false,
+      "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "model-00001-of-00003.safetensors",
+      "bytes": 3988804408,
+      "sha256": "4e874dc3b1febb5b22fe74a8793066ae430d90cdbc51765d0a4eb44a82a1fbbd",
+      "lfs": true
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "model-00002-of-00003.safetensors",
+      "bytes": 3968309440,
+      "sha256": "b3b25da74cc854cdc726956f8152f1dda8519c7bb7d4724ac12c1312463e61c8",
+      "lfs": true
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "model-00003-of-00003.safetensors",
+      "bytes": 2023056736,
+      "sha256": "25b97bf28033ed4560387293ce76bd3dc55a22882fea005a10c137b6478dae85",
+      "lfs": true
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "model.safetensors.index.json",
+      "bytes": 107402,
+      "sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc",
+      "lfs": false,
+      "git_blob_sha1": "de2a985dce53c05674f5035b697e7125c8e67b25"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "lfs": false,
+      "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "tokenizer_config.json",
+      "bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "lfs": false,
+      "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "revision": "539535859b135b0244c91f3e59816150c8056698",
+      "path": "vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "lfs": false,
+      "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": ".gitattributes",
+      "bytes": 1627,
+      "sha256": "7363a8ebd782ede400e72bb3e88c19248478eb6f280a7376d398fc2f22707b9a",
+      "lfs": false,
+      "git_blob_sha1": "3fc40c755b31a851192cf82586e3a4bf1ba43f09"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "1_Pooling/config.json",
+      "bytes": 271,
+      "sha256": "aa629215c1d83e73d9c51184e566f2c53456bc742f936984355a2990c8c8d046",
+      "lfs": false,
+      "git_blob_sha1": "c5bf064bf9373d01df9cfe9437084f3bd5d33b14"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "README.md",
+      "bytes": 140205,
+      "sha256": "41676700d80691ac2f4397ee2b546ef58f9e3236af2f3d0770ab0fa61940ce51",
+      "lfs": false,
+      "git_blob_sha1": "f48430f7761354d4528fda264ffe828e6e6aa1c4"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "config.json",
+      "bytes": 690,
+      "sha256": "d185df634c872f06fc6dcb3bad4375d3c447234baea8a6e548103f653b595a35",
+      "lfs": false,
+      "git_blob_sha1": "f92397ec9462da6e5e34fa22a43cf234093481e8"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "config_sentence_transformers.json",
+      "bytes": 128,
+      "sha256": "7e16d286cc304f7d34ffb4e21fa1a11f227cf2b6d49cb615aa44d87723d17e28",
+      "lfs": false,
+      "git_blob_sha1": "486b40b74e493da9295e67f851141d361e95b284"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "model.safetensors",
+      "bytes": 1119825680,
+      "sha256": "dd6b6e4f52db0a7aff83a13d10e6c5342ef9f6ab799bad3221f4b35ef390fa85",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "modules.json",
+      "bytes": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "lfs": false,
+      "git_blob_sha1": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/config.json",
+      "bytes": 763,
+      "sha256": "3762389b621283a0466d96f699fc1a0f160de49c4b50adcc87b537931e458ba3",
+      "lfs": false,
+      "git_blob_sha1": "d0f15baab5b1dab7e7297c901a941fe9fb93c8e7"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/model.onnx",
+      "bytes": 686499,
+      "sha256": "e3aeea5355352d826bd952a9a96fab206c6c72d1a429c8773c9da5ac16e44af5",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/model.onnx_data",
+      "bytes": 2235367440,
+      "sha256": "4c13ca44e40a7ee86b461398cdee003d656e39f3fa87e1b3152fbada3e61b506",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/sentencepiece.bpe.model",
+      "bytes": 5069051,
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/special_tokens_map.json",
+      "bytes": 964,
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "lfs": false,
+      "git_blob_sha1": "b1879d702821e753ffe4245048eee415d54a9385"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/tokenizer.json",
+      "bytes": 17082756,
+      "sha256": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "onnx/tokenizer_config.json",
+      "bytes": 1182,
+      "sha256": "49f06d15a18f81855c338f8ab6241ca2e502a65b62968be69b74f094489f8175",
+      "lfs": false,
+      "git_blob_sha1": "bc9cb006ea6982868d4e32f58506b1d17873b21f"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "sentence_xlm-roberta_config.json",
+      "bytes": 53,
+      "sha256": "ec8e29d6dcb61b611b7d3fdd2982c4524e6ad985959fa7194eacfb655a8d0d51",
+      "lfs": false,
+      "git_blob_sha1": "f789d99277496b282d19020415c5ba9ca79ac875"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "sentencepiece.bpe.model",
+      "bytes": 5069051,
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "special_tokens_map.json",
+      "bytes": 964,
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "lfs": false,
+      "git_blob_sha1": "b1879d702821e753ffe4245048eee415d54a9385"
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "tokenizer.json",
+      "bytes": 17082756,
+      "sha256": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+      "lfs": true
+    },
+    {
+      "repo": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "path": "tokenizer_config.json",
+      "bytes": 1182,
+      "sha256": "49f06d15a18f81855c338f8ab6241ca2e502a65b62968be69b74f094489f8175",
+      "lfs": false,
+      "git_blob_sha1": "bc9cb006ea6982868d4e32f58506b1d17873b21f"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+V620 ROCm smoke HT-3341 (LL-856b): FAILED at vllm import.
+Reason: vllm is not installed in /srv/storage/v620/venv-train on SchaffVault; this is not a ROCm torch failure. No smoke job was submitted because the required preflight did not pass.
+Source: Vault /srv/storage/v620/queue/logs/ht3341-v620-preflight-r2.log (job ht3341-v620-preflight-r2, exit 0)
+
+Real preflight output:
+heatguard pid=3395956 target=3395955 limit=88 cap=180W
+(null): No such file or directory
+model_dir /srv/storage/v620/models/Qwen2.5-14B-Instruct-AWQ exists=True
+file .gitattributes 1518
+file LICENSE 11343
+file README.md 6372
+file config.json 841
+file generation_config.json 243
+file merges.txt 1671839
+file model-00001-of-00003.safetensors 3988804408
+file model-00002-of-00003.safetensors 3968309440
+file model-00003-of-00003.safetensors 2023056736
+file model.safetensors.index.json 107402
+file tokenizer.json 7031645
+file tokenizer_config.json 7305
+file vocab.json 2776833
+model_dir_qwen14_matches ['Qwen2.5-14B-Instruct-AWQ', 'Qwen2.5-14B-Instruct-AWQ.hdd', 'sw4272-qwen3-14b-unsloth', 'sw4272-qwen3-14b-unsloth.hdd']
+torch 2.11.0+rocm7.2 hip 7.2.26015 cuda_avail True
+vllm_spec_found False
+vllm_import_failed ModuleNotFoundError No module named 'vllm'
+
+2026-12-18 queue environment inventory (read-only, SchaffVault):
+- /srv/storage/v620/venv-train: vllm import spec absent.
+- /srv/storage/v620/venv-train-fla: vllm import spec absent.
+- /srv/storage/v620/venv-train-cuda: vllm import spec absent; this is the CUDA-named environment, not a ROCm candidate.
+- A direct local call to v620q.py list failed with PermissionError on /srv/storage. The supported v620q list wrapper connects to SchaffVault over SSH; the preflight-r2 log remains the source of the original failure output.
+
+Queue prerequisite before a smoke can be submitted: an existing Vault Python environment with a working ROCm-compatible vllm import must be available to the owner job, alongside the pinned model directory. The three existing training environments checked above do not meet this prerequisite. No package installation or smoke submission was performed.
+
+2026-12-19 read-only recheck of the three existing V620 Python environments:
+- /srv/storage/v620/venv-train: vllm_spec_found=False.
+- /srv/storage/v620/venv-train-fla: vllm_spec_found=False.
+- /srv/storage/v620/venv-train-cuda: vllm_spec_found=False; CUDA-named, not a ROCm candidate.
+- No existing environment located in this inventory can run the ROCm vLLM smoke. Do not submit the smoke until a ROCm-compatible vllm environment is available.

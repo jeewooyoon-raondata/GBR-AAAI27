@@ -52,7 +52,8 @@ def pick(c, row, builder, mt=400, want_chain=False):
         pids = list(dict.fromkeys(cands[k-1]['pid'] for k in sel if isinstance(k, int) and 1 <= k <= n))
         chain = o.get("chain") if isinstance(o, dict) else None
     except Exception:
-        pids, chain = [], None
+        # Failed call: None (not []) so callers can record it as unmeasured.
+        pids, chain = None, None
     return (pids, chain) if want_chain else pids
 
 def densefill(seed, cands):
@@ -64,10 +65,11 @@ def densefill(seed, cands):
 
 def work(arg):
     i, row = arg; c = clients[i % len(clients)]
-    A0 = densefill(pick(c, row, prompt_plain, 400), row['cands'])
+    a0_pids = pick(c, row, prompt_plain, 400)
+    A0 = densefill(a0_pids or [], row['cands'])
     gb_pids, chain = pick(c, row, prompt_gb, 600, want_chain=True)
-    GB = densefill(gb_pids, row['cands'])
-    return row, A0, GB, chain
+    GB = densefill(gb_pids or [], row['cands'])
+    return row, A0, GB, chain, a0_pids is not None
 
 def r5(g, t): g = set(g); return len(g & set(t[:5])) / len(g) if g else 0
 def full(g, t): g = set(g); return 1.0 if (g and len(g & set(t[:5])) == len(g)) else 0.0
@@ -75,7 +77,7 @@ def full(g, t): g = set(g); return 1.0 if (g and len(g & set(t[:5])) == len(g)) 
 fout = open(OUT, "w") if OUT else None
 pR = pF = aR = aF = gR = gF = 0; n = 0; help = hurt = fhelp = fhurt = 0
 with ThreadPoolExecutor(max_workers=8) as ex:
-    for row, A0, GB, chain in ex.map(work, list(enumerate(rows))):
+    for row, A0, GB, chain, a0_ok in ex.map(work, list(enumerate(rows))):
         n += 1; g = set(row['gold']); allp = [c['pid'] for c in row['cands']]
         pR += r5(g, allp); pF += full(g, allp)
         aR += r5(g, A0); aF += full(g, A0)
@@ -86,7 +88,7 @@ with ThreadPoolExecutor(max_workers=8) as ex:
         elif full(g, GB) < full(g, A0): fhurt += 1
         if fout:
             fout.write(json.dumps({"qid": row['qid'], "question": row['question'], "gold": sorted(g),
-                                   "a0_top5": A0, "gb_top5": GB, "chain": chain,
+                                   "a0_top5": A0, "gb_top5": GB, "chain": chain, "a0_ok": a0_ok,
                                    "a0_r5": r5(g, A0), "gb_r5": r5(g, GB)}) + "\n")
 if fout: fout.close()
 print(f"\n=== GB(grounded bridge) vs A0(plain) vs PropRAG (n={n}) ===")
